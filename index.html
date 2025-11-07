@@ -1,0 +1,593 @@
+Berikut kode lengkapnya:
+
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading - Comic Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0d1b2a 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(30, 58, 138, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(37, 99, 235, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Tech grid background */
+        .tech-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: perspective(500px) rotateX(60deg) translateY(0);
+            }
+            100% {
+                transform: perspective(500px) rotateX(60deg) translateY(50px);
+            }
+        }
+
+        /* Scanning line effect */
+        .scan-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(96, 165, 250, 0.8), 
+                rgba(147, 197, 253, 1),
+                rgba(96, 165, 250, 0.8),
+                transparent);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+            z-index: 1001;
+        }
+
+        @keyframes scan {
+            0% {
+                top: 0;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+
+        /* Digital particles */
+        .digital-particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #60a5fa;
+            box-shadow: 0 0 5px #60a5fa, 0 0 10px #3b82f6;
+            animation: digitalFloat 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes digitalFloat {
+            0% {
+                transform: translate(0, 0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(100px, -100vh);
+                opacity: 0;
+            }
+        }
+
+        /* Circuit lines */
+        .circuit-line {
+            position: absolute;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.4), transparent);
+            animation: circuitPulse 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes circuitPulse {
+            0%, 100% {
+                opacity: 0.3;
+                box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+            }
+            50% {
+                opacity: 1;
+                box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+            }
+        }
+
+        /* Holographic effect on links */
+        .link-item::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(96, 165, 250, 0.1) 50%, 
+                transparent 70%);
+            background-size: 200% 200%;
+            border-radius: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: holoShift 3s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes holoShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            100% {
+                background-position: 200% 50%;
+            }
+        }
+
+        .link-item:hover::after {
+            opacity: 1;
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            box-shadow: 
+                0 0 30px rgba(59, 130, 246, 0.4),
+                0 0 60px rgba(59, 130, 246, 0.2),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+            border: 3px solid rgba(147, 197, 253, 0.3);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 
+                    0 0 30px rgba(59, 130, 246, 0.4),
+                    0 0 60px rgba(59, 130, 246, 0.2),
+                    inset 0 0 20px rgba(255, 255, 255, 0.1);
+            }
+            50% {
+                box-shadow: 
+                    0 0 40px rgba(59, 130, 246, 0.6),
+                    0 0 80px rgba(59, 130, 246, 0.3),
+                    inset 0 0 25px rgba(255, 255, 255, 0.15);
+            }
+        }
+
+        h1 {
+            color: #e0e7ff;
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 
+                0 0 10px rgba(59, 130, 246, 0.8),
+                0 0 20px rgba(59, 130, 246, 0.5),
+                2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .subtitle {
+            color: #93c5fd;
+            font-size: 14px;
+            margin-top: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .link-item {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.4) 0%, rgba(17, 24, 39, 0.6) 100%);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 16px;
+            padding: 24px 30px;
+            text-decoration: none;
+            color: #e0e7ff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease backwards;
+        }
+
+        .link-item:nth-child(1) { animation-delay: 0.1s; }
+        .link-item:nth-child(2) { animation-delay: 0.2s; }
+        .link-item:nth-child(3) { animation-delay: 0.3s; }
+        .link-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .link-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .link-item:hover::before {
+            left: 100%;
+        }
+
+        .link-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: rgba(96, 165, 250, 0.6);
+            box-shadow: 
+                0 8px 30px rgba(59, 130, 246, 0.4),
+                0 0 40px rgba(59, 130, 246, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.5) 0%, rgba(17, 24, 39, 0.7) 100%);
+        }
+
+        .link-icon {
+            font-size: 32px;
+            min-width: 32px;
+            filter: drop-shadow(0 0 8px rgba(59, 130, 246, 0.6));
+        }
+
+        .link-content {
+            flex: 1;
+        }
+
+        .link-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .link-desc {
+            font-size: 13px;
+            color: #93c5fd;
+            opacity: 0.85;
+        }
+
+        .link-arrow {
+            font-size: 24px;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+
+        .link-item:hover .link-arrow {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #64748b;
+            font-size: 12px;
+            animation: fadeInUp 0.8s ease 0.5s backwards;
+        }
+
+        /* Snowflakes effect */
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            text-shadow: 0 0 5px rgba(147, 197, 253, 0.8);
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0.3;
+            }
+        }
+
+        /* Frost overlay */
+        .frost-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 50% 50%, transparent 20%, rgba(147, 197, 253, 0.05) 100%),
+                linear-gradient(180deg, rgba(191, 219, 254, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ice crystal particles */
+        .ice-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(191, 219, 254, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite;
+            box-shadow: 
+                0 0 5px rgba(147, 197, 253, 0.8),
+                0 0 10px rgba(59, 130, 246, 0.4);
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-120vh) translateX(-30px) scale(0.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tech-grid"></div>
+    <div class="scan-line"></div>
+    <div class="frost-overlay"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo">📚</div>
+            <h1>FANDOM</h1>
+            <p class="subtitle">Comic Hub</p>
+        </div>
+
+        <div class="links">
+            <a href="https://mangaplus.shueisha.co.jp" class="link-item" target="_blank" rel="noopener noreferrer">
+                <div class="link-icon">📚</div>
+                <div class="link-content">
+                    <div class="link-title">Komikku</div>
+                    <div class="link-desc">Baca manga & komik terbaru</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="https://www.bilibili.tv" class="link-item" target="_blank" rel="noopener noreferrer">
+                <div class="link-icon">🎬</div>
+                <div class="link-content">
+                    <div class="link-title">Video</div>
+                    <div class="link-desc">Tonton anime & video favorit</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="https://ddlc.plus" class="link-item" target="_blank" rel="noopener noreferrer">
+                <div class="link-icon">🎮</div>
+                <div class="link-content">
+                    <div class="link-title">Games</div>
+                    <div class="link-desc">Mainkan game favorit</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+
+            <a href="https://open.spotify.com/playlist/3DXe9pfvzvzIpTM9shcdlx?si=ksK6RTAMS7agJRQ_35bsng" class="link-item" target="_blank" rel="noopener noreferrer">
+                <div class="link-icon">🎵</div>
+                <div class="link-content">
+                    <div class="link-title">Lagu</div>
+                    <div class="link-desc">Dengarkan playlist favorit</div>
+                </div>
+                <div class="link-arrow">→</div>
+            </a>
+        </div>
+
+        <div class="footer">
+            © 2025 Reading Comic Hub<br>
+            <span style="margin-top: 8px; display: inline-block; color: #93c5fd; font-size: 11px;">Created by Jesslyn 10-1</span>
+        </div>
+    </div>
+
+    <script>
+        // Snowflakes
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.fontSize = (Math.random() * 1.5 + 0.5) + 'em';
+            snowflake.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            snowflake.style.animationDelay = Math.random() * 3 + 's';
+            snowflake.style.opacity = Math.random() * 0.6 + 0.4;
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 15000);
+        }
+
+        // Ice particles
+        function createIceParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'ice-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.bottom = '0';
+            particle.style.animationDuration = (Math.random() * 7 + 10) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 18000);
+        }
+
+        // Digital particles (tech effect)
+        function createDigitalParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'digital-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 12000);
+        }
+
+        // Circuit lines
+        function createCircuitLine() {
+            const line = document.createElement('div');
+            line.className = 'circuit-line';
+            const isHorizontal = Math.random() > 0.5;
+            
+            if (isHorizontal) {
+                line.style.width = Math.random() * 200 + 100 + 'px';
+                line.style.top = Math.random() * 100 + '%';
+                line.style.left = Math.random() * 80 + '%';
+            } else {
+                line.style.width = '1px';
+                line.style.height = Math.random() * 200 + 100 + 'px';
+                line.style.left = Math.random() * 100 + '%';
+                line.style.top = Math.random() * 80 + '%';
+            }
+            
+            line.style.animationDelay = Math.random() * 3 + 's';
+            document.body.appendChild(line);
+
+            setTimeout(() => {
+                line.remove();
+            }, 6000);
+        }
+
+        // Generate effects continuously
+        setInterval(createSnowflake, 300);
+        setInterval(createIceParticle, 1200);
+        setInterval(createDigitalParticle, 500);
+        setInterval(createCircuitLine, 2000);
+        
+        // Initial effects
+        for (let i = 0; i < 15; i++) {
+            setTimeout(createSnowflake, i * 150);
+        }
+        for (let i = 0; i < 5; i++) {
+            setTimeout(createIceParticle, i * 400);
+        }
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createDigitalParticle, i * 200);
+        }
+        for (let i = 0; i < 3; i++) {
+            setTimeout(createCircuitLine, i * 800);
+        }
+    </script>
+</body>
+</html>
+```
+
+Ini kode lengkap web linktree FANDOM Anda dengan semua efek cold teknologi! Tinggal copy-paste ke file `.html` dan buka di browser. Semua link sudah aktif dan siap digunakan! 🚀❄️✨
